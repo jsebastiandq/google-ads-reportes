@@ -83,9 +83,16 @@ Ok "pipx listo"
 
 # ---------- 2. Servidor ----------
 Paso "2/5 Servidor MCP de Google Ads $VersionMcp (solo lectura)"
-Write-Host "Descargando e instalando el servidor (unos 100 MB; puede tardar 3-10 minutos)..."
-& $Py -m pipx install --force --verbose --python $Py "google-ads-mcp==$VersionMcp"
-if ($LASTEXITCODE -ne 0) { Falla "No se pudo instalar google-ads-mcp." }
+$prev = $ErrorActionPreference; $ErrorActionPreference = "Continue"
+$instalados = (& $Py -m pipx list --short 2>$null) -join "`n"
+$ErrorActionPreference = $prev
+if ($instalados -match "google-ads-mcp $([regex]::Escape($VersionMcp))") {
+    Ok "google-ads-mcp $VersionMcp ya estaba instalado"
+} else {
+    Write-Host "Descargando e instalando el servidor (unos 100 MB; puede tardar 3-10 minutos)..."
+    & $Py -m pipx install --force --verbose --python $Py "google-ads-mcp==$VersionMcp"
+    if ($LASTEXITCODE -ne 0) { Falla "No se pudo instalar google-ads-mcp." }
+}
 $BinDir = (& $Py -m pipx environment --value PIPX_BIN_DIR).Trim()
 $Exe = Join-Path $BinDir "google-ads-mcp.exe"
 if (-not (Test-Path -LiteralPath $Exe)) { Falla "No se encontro $Exe despues de instalarlo." }

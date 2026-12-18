@@ -38,23 +38,84 @@ def fallar(msg: str) -> None:
     sys.exit(1)
 
 
+class _Receptor:
+    """App WSGI que guarda la redirección de Google (la que trae code= o error=).
+
+    Ignora cualquier otra petición: conexiones de prueba del navegador o del antivirus,
+    /favicon.ico, etc. Por eso no usamos flow.run_local_server(), que atiende una sola
+    petición y falla con WSGITimeoutError si la primera no es la de Google.
+    """
+
+    def __init__(self) -> None:
+        self.uri = None
+
+    def __call__(self, environ, start_response):
+        import wsgiref.util
+
+        consulta = environ.get("QUERY_STRING", "")
+        if self.uri is None and ("code=" in consulta or "error=" in consulta):
+            self.uri = wsgiref.util.request_uri(environ)
+            texto = "Listo. Ya puedes cerrar esta pesta\u00f1a y volver a la terminal."
+        else:
+            texto = "Esperando la respuesta de Google..."
+        start_response("200 OK", [("Content-Type", "text/html; charset=utf-8")])
+        return [f"<!doctype html><meta charset=utf-8><p style='font:16px sans-serif'>{texto}</p>".encode("utf-8")]
+
+
+def esperar_redireccion(server, receptor: _Receptor, limite_s: int = 900):
+    """Atiende peticiones hasta recibir la de Google o agotar el tiempo."""
+    server.timeout = 1
+    fin = time.monotonic() + limite_s
+    while receptor.uri is None and time.monotonic() < fin:
+        server.handle_request()
+    return receptor.uri
+
+
+def crear_servidor(receptor: _Receptor):
+    import wsgiref.simple_server
+
+    class _Silencioso(wsgiref.simple_server.WSGIRequestHandler):
+        def log_message(self, *args):  # sin registro de peticiones en la terminal
+            pass
+
+    return wsgiref.simple_server.make_server("localhost", 0, receptor, handler_class=_Silencioso)
+
+
 def iniciar_sesion(ruta_json: str) -> None:
+    import webbrowser
+
     from google_auth_oauthlib.flow import InstalledAppFlow
 
     datos = json.loads(Path(ruta_json).read_text(encoding="utf-8"))
     if "installed" not in datos:
         fallar("Ese JSON no es un cliente OAuth de tipo 'App de escritorio'. Pide el correcto al administrador.")
 
+    # Si la persona desmarca una casilla, oauthlib lanzaria "Scope has changed"; preferimos el mensaje propio de abajo.
+    os.environ.setdefault("OAUTHLIB_RELAX_TOKEN_SCOPE", "1")
     flow = InstalledAppFlow.from_client_config(datos, scopes=SCOPES)
-    creds = flow.run_local_server(
-        port=0,
-        open_browser=True,
-        prompt="consent",
-        authorization_prompt_message=(
-            "Si el navegador no se abre solo, copia esta dirección en el navegador:\n{url}\n"
-        ),
-        success_message="Listo. Ya puedes cerrar esta pestaña y volver a la terminal.",
-    )
+    receptor = _Receptor()
+    server = crear_servidor(receptor)
+    try:
+        flow.redirect_uri = f"http://localhost:{server.server_port}/"
+        url, _ = flow.authorization_url(prompt="consent")
+        print("Se abrira el navegador. Si no se abre solo, copia esta direccion en el navegador:\n")
+        print(url + "\n")
+        print("Esperando a que termines el inicio de sesion en el navegador (hasta 15 minutos)...")
+        webbrowser.open(url, new=1, autoraise=True)
+        uri = esperar_redireccion(server, receptor)
+    finally:
+        server.server_close()
+
+    if uri is None:
+        fallar("Se agoto el tiempo esperando el inicio de sesion. Repite el instalador.")
+    if "error=" in uri.split("?", 1)[-1] and "code=" not in uri:
+        fallar("Google no autorizo el acceso (cancelaste o falto un permiso). Repite el instalador y marca TODAS las casillas.")
+    # oauthlib exige https en la URL de respuesta; la redireccion a localhost es http.
+    try:
+        flow.fetch_token(authorization_response=uri.replace("http://", "https://", 1))
+    except Exception as e:  # noqa: BLE001 - se muestra el error al usuario
+        fallar(f"Google rechazo el inicio de sesion ({type(e).__name__}: {e}). Repite el instalador.")
+    creds = flow.credentials
     otorgados = set(getattr(creds, "granted_scopes", None) or creds.scopes or [])
     if otorgados and ADWORDS not in otorgados:
         fallar("No marcaste el permiso de Google Ads. Repite el instalador y marca TODAS las casillas.")
