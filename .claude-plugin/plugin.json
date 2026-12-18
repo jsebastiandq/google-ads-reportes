@@ -1,0 +1,15 @@
+{
+  "name": "google-ads-reportes",
+  "version": "0.1.0",
+  "description": "Informes detallados de Google Ads (solo lectura) mediante el MCP oficial de Google, con dashboard HTML.",
+  "author": {
+    "name": "JSDQ"
+  },
+  "keywords": [
+    "google-ads",
+    "mcp",
+    "informes",
+    "dashboard"
+  ],
+  "mcpServers": "./config/mcp.json"
+}

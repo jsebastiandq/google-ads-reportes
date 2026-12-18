@@ -1,0 +1,413 @@
+{
+ "titulo": "Informe Google Ads · Cuenta Demo (DATOS DE EJEMPLO)",
+ "cuenta": {
+  "nombre": "Cuenta Demo",
+  "id": "1234567890",
+  "moneda": "COP",
+  "zona_horaria": "America/Bogota"
+ },
+ "periodo": {
+  "inicio": "2026-11-15",
+  "fin": "2026-12-14",
+  "comparacion_inicio": "2026-10-16",
+  "comparacion_fin": "2026-11-14"
+ },
+ "generado": "2026-12-15",
+ "resumen": "Datos ficticios para probar el diseño del dashboard. El gasto subió 8 % mientras las conversiones crecieron 13 %, lo que bajó el CPA.",
+ "kpis": [
+  {
+   "etiqueta": "Costo",
+   "valor": 12831781,
+   "anterior": 12000000,
+   "formato": "moneda",
+   "mejor_si": "neutro"
+  },
+  {
+   "etiqueta": "Clics",
+   "valor": 18420,
+   "anterior": 17100,
+   "formato": "entero",
+   "mejor_si": "mayor"
+  },
+  {
+   "etiqueta": "CTR",
+   "valor": 0.0521,
+   "anterior": 0.0498,
+   "formato": "porcentaje",
+   "mejor_si": "mayor"
+  },
+  {
+   "etiqueta": "CPC prom.",
+   "valor": 712,
+   "anterior": 701,
+   "formato": "moneda",
+   "mejor_si": "menor"
+  },
+  {
+   "etiqueta": "Conversiones",
+   "valor": 348.6,
+   "anterior": 300,
+   "formato": "decimal",
+   "mejor_si": "mayor"
+  },
+  {
+   "etiqueta": "CPA",
+   "valor": 36809,
+   "anterior": 40000,
+   "formato": "moneda",
+   "mejor_si": "menor"
+  },
+  {
+   "etiqueta": "ROAS",
+   "valor": 4.21,
+   "anterior": 4.6,
+   "formato": "multiplicador",
+   "mejor_si": "mayor"
+  }
+ ],
+ "hallazgos": [
+  {
+   "prioridad": "alta",
+   "titulo": "Términos sin conversión con alto gasto",
+   "detalle": "12 términos suman $ 1.840.000 sin conversiones (14 % del gasto).",
+   "accion": "Añadir como negativas: 'gratis', 'empleo', 'curso pdf'."
+  },
+  {
+   "prioridad": "media",
+   "titulo": "Search - Genérica limitada por presupuesto",
+   "detalle": "Pierde 32 % de cuota de impresiones por presupuesto con CPA 18 % bajo el promedio.",
+   "accion": "Reasignar $ 50.000/día desde Display - Remarketing."
+  },
+  {
+   "prioridad": "baja",
+   "titulo": "Quality Score bajo en 4 keywords",
+   "detalle": "QS 3–4 con CTR esperado bajo; suman 6 % del gasto.",
+   "accion": "Probar titulares que incluyan la keyword."
+  }
+ ],
+ "graficos": [
+  {
+   "titulo": "Costo diario",
+   "tipo": "linea",
+   "formato": "moneda",
+   "eje_x": "Fecha",
+   "categorias": [
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14"
+   ],
+   "series": [
+    {
+     "nombre": "Costo",
+     "valores": [
+      380000,
+      402132,
+      422102,
+      437988,
+      448316,
+      452224,
+      449558,
+      440885,
+      427436,
+      410967,
+      393566,
+      377423,
+      364592,
+      356759,
+      355063,
+      359965,
+      371200,
+      387808,
+      408235,
+      430508,
+      452449,
+      471919,
+      487050,
+      496450,
+      499361,
+      495738,
+      486253,
+      472227,
+      455479,
+      438128
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Conversiones diarias",
+   "tipo": "linea",
+   "formato": "decimal",
+   "eje_x": "Fecha",
+   "categorias": [
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14"
+   ],
+   "series": [
+    {
+     "nombre": "Periodo actual",
+     "valores": [
+      12.5,
+      12.9,
+      13.2,
+      13.2,
+      13.0,
+      12.7,
+      12.3,
+      11.7,
+      11.1,
+      10.4,
+      9.7,
+      9.2,
+      8.7,
+      8.4,
+      8.2,
+      8.2,
+      8.4,
+      8.8,
+      9.3,
+      10.0,
+      10.8,
+      11.6,
+      12.4,
+      13.2,
+      13.9,
+      14.5,
+      14.9,
+      15.1,
+      15.2,
+      15.1
+     ]
+    },
+    {
+     "nombre": "Periodo anterior",
+     "valores": [
+      11.0,
+      11.4,
+      11.6,
+      11.6,
+      11.4,
+      11.2,
+      10.8,
+      10.3,
+      9.8,
+      9.2,
+      8.5,
+      8.1,
+      7.7,
+      7.4,
+      7.2,
+      7.2,
+      7.4,
+      7.7,
+      8.2,
+      8.8,
+      9.5,
+      10.2,
+      10.9,
+      11.6,
+      12.2,
+      12.8,
+      13.1,
+      13.3,
+      13.4,
+      13.3
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Costo por campaña",
+   "tipo": "barras",
+   "formato": "moneda",
+   "eje_x": "Campaña",
+   "categorias": [
+    "Search - Marca",
+    "Search - Genérica",
+    "PMax - Tienda",
+    "Display - Remarketing",
+    "Search - Competencia con un nombre muy largo"
+   ],
+   "series": [
+    {
+     "nombre": "Costo",
+     "valores": [
+      4200000,
+      3900000,
+      2800000,
+      1400000,
+      650000
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "CPA por dispositivo",
+   "tipo": "barras",
+   "formato": "moneda",
+   "eje_x": "Dispositivo",
+   "categorias": [
+    "Móvil",
+    "Computador",
+    "Tablet"
+   ],
+   "series": [
+    {
+     "nombre": "Actual",
+     "valores": [
+      34000,
+      41000,
+      52000
+     ]
+    },
+    {
+     "nombre": "Anterior",
+     "valores": [
+      38000,
+      43000,
+      49000
+     ]
+    }
+   ]
+  }
+ ],
+ "tablas": [
+  {
+   "titulo": "Campañas",
+   "descripcion": "Ordenadas por costo",
+   "columnas": [
+    {
+     "clave": "c",
+     "etiqueta": "Campaña",
+     "formato": "texto"
+    },
+    {
+     "clave": "costo",
+     "etiqueta": "Costo",
+     "formato": "moneda"
+    },
+    {
+     "clave": "clics",
+     "etiqueta": "Clics",
+     "formato": "entero"
+    },
+    {
+     "clave": "conv",
+     "etiqueta": "Conv.",
+     "formato": "decimal"
+    },
+    {
+     "clave": "cpa",
+     "etiqueta": "CPA",
+     "formato": "moneda"
+    },
+    {
+     "clave": "is",
+     "etiqueta": "Cuota impr.",
+     "formato": "porcentaje"
+    }
+   ],
+   "filas": [
+    {
+     "c": "Search - Marca",
+     "costo": 4200000,
+     "clics": 7300,
+     "conv": 140,
+     "cpa": 30000,
+     "is": 0.91
+    },
+    {
+     "c": "Search - Genérica",
+     "costo": 3900000,
+     "clics": 5200,
+     "conv": 115,
+     "cpa": 33913,
+     "is": 0.48
+    },
+    {
+     "c": "PMax - Tienda",
+     "costo": 2800000,
+     "clics": 3900,
+     "conv": 62,
+     "cpa": 45161,
+     "is": null
+    },
+    {
+     "c": "Display - Remarketing",
+     "costo": 1400000,
+     "clics": 1600,
+     "conv": 18,
+     "cpa": 77777,
+     "is": null
+    },
+    {
+     "c": "Search - Competencia",
+     "costo": 650000,
+     "clics": 420,
+     "conv": 0,
+     "cpa": null,
+     "is": 0.22
+    }
+   ]
+  }
+ ],
+ "notas": [
+  "DATOS FICTICIOS: generados solo para probar el diseño.",
+  "Las conversiones de los últimos 3 días pueden estar incompletas."
+ ]
+}

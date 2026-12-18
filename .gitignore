@@ -1,0 +1,8 @@
+informes/
+*.json.local
+client_secret*.json
+application_default_credentials.json
+.env
+.DS_Store
+__pycache__/
+credenciales/

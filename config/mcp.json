@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "google-ads": {
+      "command": "pipx",
+      "args": [
+        "run",
+        "--python",
+        "python3.12",
+        "--spec",
+        "google-ads-mcp==0.0.7",
+        "google-ads-mcp"
+      ],
+      "env": {
+        "GOOGLE_CLOUD_PROJECT": "${GOOGLE_CLOUD_PROJECT:-}",
+        "GOOGLE_ADS_LOGIN_CUSTOMER_ID": "${GOOGLE_ADS_LOGIN_CUSTOMER_ID:-}",
+        "GOOGLE_ADS_MCP_TOOLS_CONFIG": "${CLAUDE_PLUGIN_ROOT}/config/tools_config.yaml"
+      }
+    }
+  }
+}

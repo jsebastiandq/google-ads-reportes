@@ -1,0 +1,11 @@
+{
+  "name": "jsdq-google-ads",
+  "owner": { "name": "JSDQ" },
+  "plugins": [
+    {
+      "name": "google-ads-reportes",
+      "source": "./",
+      "description": "Informes de Google Ads (solo lectura) con el MCP oficial de Google y dashboard HTML."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# Modo SOLO LECTURA.
+# Ojo: si "namespaces" no está vacío, cualquier categoría omitida queda deshabilitada,
+# por eso se listan explícitamente las de lectura en true.
+namespaces:
+  customers: true
+  search: true
+  metadata: true
+  assets: false
+  labels: false
+  criteria: false
