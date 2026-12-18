@@ -83,7 +83,7 @@ Ok "pipx listo"
 
 # ---------- 2. Servidor ----------
 Paso "2/5 Servidor MCP de Google Ads $VersionMcp (solo lectura)"
-Write-Host "Descargando e instalando el servidor (unos 100 MB; puede tardar 3-10 minutos sin mostrar avance)..."
+Write-Host "Descargando e instalando el servidor (unos 100 MB; puede tardar 3-10 minutos)..."
 & $Py -m pipx install --force --verbose --python $Py "google-ads-mcp==$VersionMcp"
 if ($LASTEXITCODE -ne 0) { Falla "No se pudo instalar google-ads-mcp." }
 $BinDir = (& $Py -m pipx environment --value PIPX_BIN_DIR).Trim()
