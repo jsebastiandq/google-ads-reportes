@@ -26,15 +26,20 @@ def rutas_config():
     if sistema == "Darwin":
         return [Path.home() / "Library" / "Application Support" / "Claude" / "claude_desktop_config.json"]
     if sistema == "Windows":
+        # Según la versión, Claude guarda sus datos en %APPDATA%\\Claude o en %LOCALAPPDATA%\\Claude.
+        # En la versión de Microsoft Store (MSIX) esas carpetas se virtualizan dentro del paquete:
+        # Packages\\Claude_*\\LocalCache\\{Roaming,Local}\\Claude. Se ha visto una versión que lee y
+        # escribe sus logs en LocalCache\\Local\\Claude, no en Roaming.
         rutas = []
         appdata = os.environ.get("APPDATA")
         local = os.environ.get("LOCALAPPDATA")
-        # Versión de Microsoft Store (MSIX): la configuración vive dentro del paquete.
         if local:
             paquetes = Path(local) / "Packages"
             if paquetes.is_dir():
                 for p in sorted(paquetes.glob("Claude_*")):
-                    rutas.append(p / "LocalCache" / "Roaming" / "Claude" / "claude_desktop_config.json")
+                    for sub in ("Local", "Roaming"):
+                        rutas.append(p / "LocalCache" / sub / "Claude" / "claude_desktop_config.json")
+            rutas.append(Path(local) / "Claude" / "claude_desktop_config.json")
         if appdata:
             rutas.append(Path(appdata) / "Claude" / "claude_desktop_config.json")
         return rutas

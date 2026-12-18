@@ -20,7 +20,7 @@
 | Síntoma | Solución |
 |---|---|
 | Claude Desktop no muestra **google-ads** | Ciérralo **por completo** (Mac: `Cmd+Q`; Windows: bandeja → Quit) y ábrelo. Si sigue igual, repite el instalador. |
-| **Windows:** el instalador dijo `Listo` pero Claude Desktop no muestra **google-ads** | Descarga el repositorio de nuevo y ejecuta `.\instalar.ps1 -SinLogin`: escribe la configuración en todas las carpetas que puede leer Claude. Luego cierra Claude desde la bandeja (**Quit**) y ábrelo. Para comprobarlo: **Configuración → Desarrollador**. Ahí debe aparecer `google-ads`; si aparece con error, el registro está en la carpeta `logs` junto a `claude_desktop_config.json`, en el archivo `mcp-server-google-ads.log`. |
+| **Windows:** el instalador dijo `Listo` pero Claude Desktop no muestra **google-ads** | Descarga el repositorio de nuevo y ejecuta `.\instalar.ps1 -SinLogin`: escribe la configuración en todas las carpetas que puede leer Claude. Luego cierra Claude desde la bandeja (**Quit**) y ábrelo. Para comprobarlo: **Configuración → Desarrollador**. Ahí debe aparecer `google-ads`; si aparece con error, revisa `mcp-server-google-ads.log`. En la versión de Microsoft Store está en `%LOCALAPPDATA%\Packages\Claude_*\LocalCache\Local\Claude\logs`; en las demás, en la carpeta `logs` dentro de `%APPDATA%\Claude`. |
 | `USER_PERMISSION_DENIED` o "no tienes acceso a la cuenta" | Tu correo no tiene acceso a esa cuenta en Google Ads. Pídeselo al administrador. |
 | `invalid_grant`, "Token has been expired or revoked" o "sesión expirada" | Repite el instalador (con inicio de sesión). |
 | `ACCESS_TOKEN_SCOPE_INSUFFICIENT` | Al iniciar sesión no marcaste todas las casillas. Repite el instalador. |
