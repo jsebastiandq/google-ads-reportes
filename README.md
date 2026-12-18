@@ -42,5 +42,5 @@ Configuración en Google Cloud, altas y bajas de personas, y el mensaje para env
 | `docs/` | Guías: instalación, uso, problemas y administrador |
 | `skills/google-ads-reportes/` | Código fuente de la skill: flujo, consultas, métricas y dashboard |
 | `config/` | Configuración de solo lectura del servidor y MCP del plugin de Claude Code |
-| `instalador/` | Scripts auxiliares: configuración de Claude Desktop y empaquetado de la skill |
+| `instalador/` | Scripts auxiliares: inicio de sesión en Google (Windows), configuración de Claude Desktop y empaquetado de la skill |
 | `.claude-plugin/` | Manifiesto del plugin para Claude Code |

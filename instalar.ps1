@@ -6,7 +6,7 @@
 #   powershell -ExecutionPolicy Bypass -File .\instalar.ps1 -SinLogin     (repite la configuracion sin volver a iniciar sesion)
 #
 # Que hace:
-#   1. Instala Python 3.12 y Google Cloud SDK con winget (si faltan) y pipx.
+#   1. Instala Python 3.12 con winget (si falta) y pipx. No necesita permisos de administrador.
 #   2. Instala el servidor google-ads-mcp (version fija) y su configuracion de SOLO LECTURA.
 #   3. Guarda GOOGLE_CLOUD_PROJECT y GOOGLE_ADS_LOGIN_CUSTOMER_ID como variables de usuario.
 #   4. Inicia sesion en Google (abre el navegador) con los permisos de Google Ads.
@@ -22,7 +22,6 @@ $ErrorActionPreference = "Stop"
 $VersionMcp = "0.0.7"
 $Raiz = Split-Path -Parent $MyInvocation.MyCommand.Path
 $DirMcp = Join-Path $env:USERPROFILE ".google-ads-mcp"
-$Scopes = "https://www.googleapis.com/auth/adwords,https://www.googleapis.com/auth/cloud-platform"
 
 function Paso($t) { Write-Host ""; Write-Host "== $t" -ForegroundColor Cyan }
 function Ok($t) { Write-Host "[OK] $t" -ForegroundColor Green }
@@ -50,7 +49,7 @@ if (-not $SinLogin) {
 Ok "Proyecto: $Proyecto - MCC: $Mcc"
 
 # ---------- 1. Herramientas ----------
-Paso "1/5 Herramientas (Python 3.12, Google Cloud SDK, pipx)"
+Paso "1/5 Herramientas (Python 3.12 y pipx)"
 if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
     Falla "Falta winget (App Installer). Instalalo desde Microsoft Store y vuelve a ejecutar este script."
 }
@@ -76,26 +75,6 @@ if (-not $Py) {
 }
 Ok "Python 3.12: $Py"
 
-function Buscar-Gcloud {
-    $cmd = Get-Command gcloud.cmd -ErrorAction SilentlyContinue
-    if ($cmd) { return $cmd.Source }
-    $rutas = @(
-        (Join-Path $env:LOCALAPPDATA "Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd"),
-        (Join-Path ${env:ProgramFiles(x86)} "Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd"),
-        (Join-Path $env:ProgramFiles "Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd")
-    )
-    foreach ($r in $rutas) { if (Test-Path -LiteralPath $r) { return $r } }
-    return $null
-}
-$Gcloud = Buscar-Gcloud
-if (-not $Gcloud) {
-    Write-Host "Instalando Google Cloud SDK (puede abrir un asistente: acepta las opciones por defecto)..."
-    winget install -e --id Google.CloudSDK --accept-package-agreements --accept-source-agreements
-    Actualizar-Path
-    $Gcloud = Buscar-Gcloud
-    if (-not $Gcloud) { Falla "No se encontro gcloud. Cierra PowerShell, abrelo de nuevo y repite el instalador." }
-}
-Ok "gcloud: $Gcloud"
 
 & $Py -m pip install --user --upgrade --quiet pipx
 if ($LASTEXITCODE -ne 0) { Falla "No se pudo instalar pipx." }
@@ -108,6 +87,10 @@ if ($LASTEXITCODE -ne 0) { Falla "No se pudo instalar google-ads-mcp." }
 $BinDir = (& $Py -m pipx environment --value PIPX_BIN_DIR).Trim()
 $Exe = Join-Path $BinDir "google-ads-mcp.exe"
 if (-not (Test-Path -LiteralPath $Exe)) { Falla "No se encontro $Exe despues de instalarlo." }
+$Venvs = (& $Py -m pipx environment --value PIPX_LOCAL_VENVS).Trim()
+$VenvPy = Join-Path $Venvs "google-ads-mcp\Scripts\python.exe"
+if (-not (Test-Path -LiteralPath $VenvPy)) { Falla "No se encontro $VenvPy despues de instalarlo." }
+$Login = Join-Path $Raiz "instalador\login_google.py"
 New-Item -ItemType Directory -Force -Path $DirMcp | Out-Null
 Copy-Item -Force (Join-Path $Raiz "config\tools_config.yaml") (Join-Path $DirMcp "tools_config.yaml")
 Ok "Servidor: $Exe"
@@ -127,7 +110,7 @@ if (-not $SinLogin) {
     Write-Host "Se abrira el navegador. Entra con la cuenta que tiene acceso al MCC de Google Ads."
     Write-Host "Si aparece 'Google no ha verificado esta app': Configuracion avanzada -> Ir a ... (no seguro)."
     Write-Host "Marca TODAS las casillas de permisos."
-    & $Gcloud auth application-default login "--scopes=$Scopes" "--client-id-file=$Json"
+    & $VenvPy $Login --json $Json
     if ($LASTEXITCODE -ne 0) { Falla "El inicio de sesion no se completo." }
 } else {
     Paso "4/5 Inicio de sesion omitido (-SinLogin)"
@@ -138,11 +121,8 @@ Paso "5/5 Claude Desktop y verificacion"
 & $Py (Join-Path $Raiz "instalador\configurar_claude_desktop.py") --exe $Exe --tools-config (Join-Path $DirMcp "tools_config.yaml") --proyecto $Proyecto --mcc $Mcc
 if ($LASTEXITCODE -ne 0) { Falla "No se pudo configurar Claude Desktop." }
 
-$prev = $ErrorActionPreference; $ErrorActionPreference = "Continue"
-& $Gcloud auth application-default print-access-token *> $null
-$codigo = $LASTEXITCODE
-$ErrorActionPreference = $prev
-if ($codigo -eq 0) { Ok "Sesion de Google valida" } else { Falla "La sesion de Google no es valida. Repite el instalador sin -SinLogin." }
+& $VenvPy $Login --verificar
+if ($LASTEXITCODE -ne 0) { Falla "La sesion de Google no es valida. Repite el instalador sin -SinLogin." }
 
 Write-Host ""
 Write-Host "Listo." -ForegroundColor Green

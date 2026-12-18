@@ -7,7 +7,8 @@
 | **Mac:** "Falta Homebrew" | Instálalo desde <https://brew.sh> y repite el instalador. |
 | **Windows:** "Falta winget" | Instala **App Installer** desde Microsoft Store y repite. |
 | **Windows:** "la ejecución de scripts está deshabilitada" | Usa exactamente `powershell -ExecutionPolicy Bypass -File .\instalar.ps1`. |
-| **Windows:** "No se encontró gcloud" justo después de instalarlo | Cierra PowerShell, ábrelo de nuevo en la carpeta y repite el instalador. |
+| **Windows:** se queda en "El instalador solicitará que se ejecute como administrador" | Tienes una versión anterior del instalador. Cancela con `Ctrl + C`, descarga el repositorio de nuevo y repite: la versión actual no pide permisos de administrador. |
+| **Windows:** "No se pudo instalar Python 3.12" | Instálalo desde <https://www.python.org/downloads/> marcando **Add python.exe to PATH** y repite el instalador. |
 | "Ese JSON no es un cliente OAuth de tipo 'App de escritorio'" | El archivo no es el correcto. Pide al administrador el JSON de **Claude Code - Google Ads MCP**. |
 | **"Acceso bloqueado"** o **"Error 403: org_internal"** en el navegador | Avisa al administrador: la app de Google no está publicada para cuentas externas. |
 | **"Acceso bloqueado: el administrador de tu organización…"** con un correo de empresa | Tu empresa bloquea apps externas. El administrador de Google Workspace de tu dominio debe marcar la app como *De confianza* (ver la [guía del administrador](guia-administrador.md)). |
@@ -29,5 +30,6 @@
 ## Comprobar la instalación
 - **Mac:** `bash ~/google-ads-reportes/skills/google-ads-reportes/scripts/check_setup.sh`
 - **Windows:** repite el instalador con `-SinLogin`: al final verifica la sesión de Google.
+- **Solo la sesión de Google (Mac o Windows):** ejecuta `instalador/login_google.py --verificar` con el Python del servidor. El instalador lo hace al final.
 
 Si nada de esto lo resuelve, envía al administrador el mensaje de error completo y una captura de pantalla. **No incluyas el archivo JSON.**

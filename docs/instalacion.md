@@ -46,9 +46,7 @@ Durante la instalación te pedirán estos datos:
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\instalar.ps1
    ```
-4. Escribe los 3 datos de la tabla anterior.
-   - Si se abre el asistente de **Google Cloud SDK**, acepta las opciones por defecto.
-   - Si Windows pregunta si permites cambios, responde **Sí**.
+4. Escribe los 3 datos de la tabla anterior. **No necesitas permisos de administrador:** si falta Python 3.12, el instalador lo instala solo para tu usuario.
 5. Sigue con **[Inicio de sesión en Google](#inicio-de-sesión-en-google)**.
 
 ---
@@ -94,4 +92,7 @@ Cuando el administrador avise de una versión nueva:
 
 ## Desinstalar
 1. En Claude Desktop, quita `google-ads` de la configuración: **Configuración → Desarrollador → Editar configuración**.
-2. Cierra la sesión de Google: `gcloud auth application-default revoke`.
+2. Cierra la sesión de Google:
+   - Mac: `gcloud auth application-default revoke`.
+   - Windows: borra `%APPDATA%\gcloud\application_default_credentials.json`.
+   - En los dos casos puedes quitar el acceso desde <https://myaccount.google.com/permissions> → **GL Mentoring**.
