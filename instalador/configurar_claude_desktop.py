@@ -39,6 +39,13 @@ def rutas_config():
                 for p in sorted(paquetes.glob("Claude_*")):
                     for sub in ("Local", "Roaming"):
                         rutas.append(p / "LocalCache" / sub / "Claude" / "claude_desktop_config.json")
+            # Versiones recientes: %LOCALAPPDATA%\\Claude-Data\\claude_<id>\\ (es la que muestra
+            # Configuración → Aplicación de escritorio → Editar configuración).
+            datos = Path(local) / "Claude-Data"
+            if datos.is_dir():
+                for d in sorted(datos.iterdir()):
+                    if d.is_dir():
+                        rutas.append(d / "claude_desktop_config.json")
             rutas.append(Path(local) / "Claude" / "claude_desktop_config.json")
         if appdata:
             rutas.append(Path(appdata) / "Claude" / "claude_desktop_config.json")
@@ -102,7 +109,15 @@ def main():
             "GOOGLE_ADS_MCP_TOOLS_CONFIG": str(Path(args.tools_config).resolve()),
         },
     }
-    destinos = [Path(r.strip().strip('"')) for r in args.ruta] if args.ruta else elegir_rutas()
+    if args.ruta:
+        destinos = []
+        for r in args.ruta:
+            d = Path(r.strip().strip('"').strip("'"))
+            if d.is_dir() or d.suffix.lower() != ".json":  # se aceptó una carpeta
+                d = d / "claude_desktop_config.json"
+            destinos.append(d)
+    else:
+        destinos = elegir_rutas()
     for destino in destinos:
         escribir(destino, entrada)
 
