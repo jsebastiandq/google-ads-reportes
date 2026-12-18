@@ -10,23 +10,16 @@ Configuración en Google Cloud y en Google Ads para que el equipo use el MCP de 
 | Google Ads API | Habilitada, nivel de acceso **Explorador** (2.880 operaciones/día en cuentas de producción) |
 | Cliente OAuth | **Claude Code - Google Ads MCP**, tipo *App de escritorio*. El JSON está guardado en `credenciales/`, fuera de git. |
 | MCC | **GL MENTORING AGENCIA**, `497-944-8239` |
-| Pantalla de consentimiento | ⚠️ **Interna**. Hay que pasarla a **Externa, en producción** (ver abajo). Mientras esté Interna, solo pueden entrar cuentas de jsebastiandq.com. |
+| Pantalla de consentimiento | **Externa, en producción**, sin verificar (límite de 100 usuarios). Página principal: `https://glmentoring.com`; política de privacidad: `https://glmentoring.com/politica-de-privacidad`. |
 
 El mismo proyecto tiene otros clientes OAuth: *Forminator - GL Mentoring* y *n8n GL Mentoring*. Cualquier cambio en la pantalla de consentimiento también los afecta.
 
-## Pendiente: publicar la pantalla de consentimiento como Externa
-Es necesario porque el equipo usa cuentas @gmail y @glmentoring.
+## Pantalla de consentimiento
+Se publicó como **Externa, en producción** el 18 de diciembre de 2026, para que entren cuentas @gmail y @glmentoring.
 
-1. En **[Información de la marca](https://console.cloud.google.com/auth/branding?project=gl-mentoring)** completa:
-   - **Nombre de la app.** Hoy dice "n8n GL Mentoring". Un nombre más general, como "GL Mentoring", sirve para todos los clientes.
-   - **Página principal de la aplicación**, por ejemplo `https://glmentoring.com`.
-   - **Política de privacidad**, por ejemplo `https://glmentoring.com/politica-de-privacidad`.
-   - **Dominios autorizados:** el dominio de esas URLs.
-   - No subas logotipo: obligaría a verificar la app.
-2. En **[Público](https://console.cloud.google.com/auth/audience?project=gl-mentoring)** pulsa **Marcar como externo**, elige **En producción** y confirma.
-3. **No envíes la app a verificación.** Para menos de 100 usuarios no hace falta. Cada persona verá una vez el aviso *"Google no ha verificado esta app"* y lo acepta.
-
-**Si después falla n8n o Forminator al reconectarse:** vuelve a **Interno** desde la misma página de **Público** y avisa.
+- Cada persona verá una vez el aviso *"Google no ha verificado esta app"*. Lo acepta en **Configuración avanzada → Ir a … (no seguro)**.
+- **No subas logotipo ni envíes la app a verificación:** para el equipo no hace falta.
+- **Si falla n8n o Forminator al reconectarse:** en **[Público](https://console.cloud.google.com/auth/audience?project=gl-mentoring)** pulsa **Marcar como interno**. Ojo: eso vuelve a bloquear a las cuentas externas del equipo.
 
 ## Dar de alta a una persona (unos 2 minutos)
 1. En **Google Ads**, dale acceso al MCC GL MENTORING AGENCIA (o solo a las cuentas que le correspondan). Usa su correo @gmail o @glmentoring. Para informes basta con el nivel **Solo lectura**.
