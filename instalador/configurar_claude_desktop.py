@@ -41,14 +41,38 @@ def rutas_config():
     return [Path.home() / ".config" / "Claude" / "claude_desktop_config.json"]
 
 
-def elegir_ruta():
+def elegir_rutas():
+    """Todas las ubicaciones donde Claude Desktop puede leer su configuración.
+
+    En Windows hay dos: %APPDATA%\\Claude (instalador normal y versiones recientes de la
+    Store) y la carpeta privada del paquete MSIX. No hay forma fiable de saber cuál lee
+    la app instalada, así que se escribe en todas las que tengan carpeta, y siempre en
+    %APPDATA%\\Claude.
+    """
     rutas = rutas_config()
     if not rutas:
         sys.exit("No se pudo determinar la carpeta de configuración de Claude Desktop.")
-    for r in rutas:  # primero una que ya exista
-        if r.exists() or r.parent.is_dir():
-            return r
-    return rutas[-1]
+    elegidas = [r for r in rutas[:-1] if r.exists() or r.parent.is_dir()]
+    elegidas.append(rutas[-1])
+    return elegidas
+
+
+def escribir(destino: Path, entrada: dict) -> None:
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    config = {}
+    if destino.exists() and destino.stat().st_size > 0:
+        try:
+            config = json.loads(destino.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            sys.exit(f"El archivo {destino} no es JSON válido ({e}). Corrígelo o renómbralo y vuelve a intentar.")
+        respaldo = destino.with_name(f"claude_desktop_config.backup-{time.strftime('%Y%m%d-%H%M%S')}.json")
+        shutil.copy2(destino, respaldo)
+        print(f"Respaldo: {respaldo}")
+    config.setdefault("mcpServers", {})[NOMBRE_SERVIDOR] = entrada
+    tmp = destino.with_suffix(".tmp")
+    tmp.write_text(json.dumps(config, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    os.replace(tmp, destino)
+    print(f"Claude Desktop configurado: {destino}")
 
 
 def main():
@@ -63,21 +87,7 @@ def main():
         if not Path(ruta).is_file():
             sys.exit(f"No existe el {etiqueta}: {ruta}")
 
-    destino = elegir_ruta()
-    destino.parent.mkdir(parents=True, exist_ok=True)
-
-    config = {}
-    if destino.exists() and destino.stat().st_size > 0:
-        try:
-            config = json.loads(destino.read_text(encoding="utf-8"))
-        except json.JSONDecodeError as e:
-            sys.exit(f"El archivo {destino} no es JSON válido ({e}). Corrígelo o renómbralo y vuelve a intentar.")
-        respaldo = destino.with_name(f"claude_desktop_config.backup-{time.strftime('%Y%m%d-%H%M%S')}.json")
-        shutil.copy2(destino, respaldo)
-        print(f"Respaldo: {respaldo}")
-
-    servidores = config.setdefault("mcpServers", {})
-    servidores[NOMBRE_SERVIDOR] = {
+    entrada = {
         "command": str(Path(args.exe).resolve()),
         "args": [],
         "env": {
@@ -86,10 +96,8 @@ def main():
             "GOOGLE_ADS_MCP_TOOLS_CONFIG": str(Path(args.tools_config).resolve()),
         },
     }
-    tmp = destino.with_suffix(".tmp")
-    tmp.write_text(json.dumps(config, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    os.replace(tmp, destino)
-    print(f"Claude Desktop configurado: {destino}")
+    for destino in elegir_rutas():
+        escribir(destino, entrada)
 
 
 if __name__ == "__main__":
