@@ -86,6 +86,7 @@ def main():
     ap.add_argument("--tools-config", required=True, help="Ruta absoluta de tools_config.yaml (solo lectura)")
     ap.add_argument("--proyecto", required=True, help="ID del proyecto de Google Cloud")
     ap.add_argument("--mcc", required=True, help="ID del MCC (10 dígitos)")
+    ap.add_argument("--ruta", action="append", help="Ruta exacta de claude_desktop_config.json (la que abre Configuración → Aplicación de escritorio → Editar configuración). Se puede repetir. Si se indica, solo se escribe ahí.")
     args = ap.parse_args()
 
     for etiqueta, ruta in (("ejecutable", args.exe), ("tools_config", args.tools_config)):
@@ -101,7 +102,8 @@ def main():
             "GOOGLE_ADS_MCP_TOOLS_CONFIG": str(Path(args.tools_config).resolve()),
         },
     }
-    for destino in elegir_rutas():
+    destinos = [Path(r.strip().strip('"')) for r in args.ruta] if args.ruta else elegir_rutas()
+    for destino in destinos:
         escribir(destino, entrada)
 
 
