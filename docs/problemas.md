@@ -8,6 +8,7 @@
 | **Windows:** "Falta winget" | Instala **App Installer** desde Microsoft Store y repite. |
 | **Windows:** "la ejecución de scripts está deshabilitada" | Usa exactamente `powershell -ExecutionPolicy Bypass -File .\instalar.ps1`. |
 | **Windows:** se queda en "El instalador solicitará que se ejecute como administrador" | Tienes una versión anterior del instalador. Cancela con `Ctrl + C`, descarga el repositorio de nuevo y repite: la versión actual no pide permisos de administrador. |
+| Se queda quieto después de `[OK] Python 3.12` o de "Descargando e instalando el servidor" | Está descargando unos 100 MB. Espera hasta 10 minutos sin cerrar la ventana. Si tienes texto seleccionado en PowerShell, pulsa `Enter`: seleccionar texto pausa el programa. |
 | **Windows:** "No se pudo instalar Python 3.12" | Instálalo desde <https://www.python.org/downloads/> marcando **Add python.exe to PATH** y repite el instalador. |
 | "Ese JSON no es un cliente OAuth de tipo 'App de escritorio'" | El archivo no es el correcto. Pide al administrador el JSON de **Claude Code - Google Ads MCP**. |
 | **"Acceso bloqueado"** o **"Error 403: org_internal"** en el navegador | Avisa al administrador: la app de Google no está publicada para cuentas externas. |

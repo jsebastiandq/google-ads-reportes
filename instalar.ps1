@@ -76,13 +76,15 @@ if (-not $Py) {
 Ok "Python 3.12: $Py"
 
 
-& $Py -m pip install --user --upgrade --quiet pipx
+Write-Host "Instalando pipx (puede tardar 1-2 minutos)..."
+& $Py -m pip install --user --upgrade --disable-pip-version-check pipx
 if ($LASTEXITCODE -ne 0) { Falla "No se pudo instalar pipx." }
 Ok "pipx listo"
 
 # ---------- 2. Servidor ----------
 Paso "2/5 Servidor MCP de Google Ads $VersionMcp (solo lectura)"
-& $Py -m pipx install --force --python $Py "google-ads-mcp==$VersionMcp" | Out-Null
+Write-Host "Descargando e instalando el servidor (unos 100 MB; puede tardar 3-10 minutos sin mostrar avance)..."
+& $Py -m pipx install --force --verbose --python $Py "google-ads-mcp==$VersionMcp"
 if ($LASTEXITCODE -ne 0) { Falla "No se pudo instalar google-ads-mcp." }
 $BinDir = (& $Py -m pipx environment --value PIPX_BIN_DIR).Trim()
 $Exe = Join-Path $BinDir "google-ads-mcp.exe"
